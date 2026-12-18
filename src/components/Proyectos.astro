@@ -1,0 +1,88 @@
+---
+import { es } from '../contenido/es';
+import { proyectos } from '../contenido/proyectos';
+import Icono from './Icono.astro';
+import TituloSeccion from './TituloSeccion.astro';
+
+// Los dos editores van destacados (tarjetas anchas); el resto, en su orden.
+const esEditor = (t: string) => t.startsWith('Editor de procesos');
+const destacados = proyectos.filter((p) => esEditor(p.titulo));
+const resto = proyectos.filter((p) => !esEditor(p.titulo));
+const iconoDe = (t: string) => (t.endsWith('backend') ? 'codigo' : 'plantilla');
+---
+
+<section id="proyectos" class="seccion contenedor" aria-labelledby="proyectos-titulo">
+  <TituloSeccion id="proyectos" />
+
+  <div class="destacados">
+    {destacados.map((p) => (
+      <article class="tarjeta proyecto destacado">
+        <div class="cuerpo">
+          <div class="arriba">
+            <Icono nombre="folder" tam={36} class="acento" />
+            <a class="repo" href={p.url} target="_blank" rel="noopener" aria-label={`${es.proyectos.enlace} ${p.titulo}`}><Icono nombre="github" tam={22} /></a>
+          </div>
+          <h3>{p.titulo}</h3>
+          <p class="codigo">{p.repo}</p>
+          <p class="desc secundario">{p.descripcion}</p>
+          <ul class="etiquetas">{p.stack.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div class="visual" aria-hidden="true"><Icono nombre={iconoDe(p.titulo)} tam={64} /></div>
+      </article>
+    ))}
+  </div>
+
+  <div class="rejilla">
+    {resto.map((p) => (
+      <article class="tarjeta proyecto">
+        <div class="arriba">
+          <Icono nombre="folder" tam={32} class="acento" />
+          <a class="repo" href={p.url} target="_blank" rel="noopener" aria-label={`${es.proyectos.enlace} ${p.titulo}`}><Icono nombre="github" tam={22} /></a>
+        </div>
+        <h3>{p.titulo}</h3>
+        <p class="codigo">{p.repo}</p>
+        <p class="desc secundario">{p.descripcion}</p>
+        <ul class="etiquetas">{p.stack.map((t) => <li>{t}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .destacados { display: grid; gap: var(--e-5); margin-bottom: var(--e-5); }
+  .rejilla { display: grid; gap: var(--e-5); }
+  @media (min-width: 720px) { .rejilla { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .rejilla { grid-template-columns: repeat(3, 1fr); } }
+
+  .proyecto {
+    display: flex; flex-direction: column; padding: var(--e-6);
+    transition: translate 200ms var(--curva), border-color 200ms var(--curva);
+  }
+  .proyecto:hover { translate: 0 -4px; border-color: var(--apagado); }
+  .destacado { gap: var(--e-6); }
+  @media (min-width: 900px) { .destacado { flex-direction: row; align-items: stretch; } .destacado .cuerpo { flex: 3; } }
+  .cuerpo { display: flex; flex-direction: column; }
+
+  .arriba { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--e-4); }
+  .repo {
+    display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center;
+    margin: -10px -10px 0 0; color: var(--secundario); border-radius: var(--radio-boton);
+  }
+  .repo:hover { color: var(--acento); }
+  .proyecto:has(.repo:hover) h3 { color: var(--acento); }
+
+  h3 { transition: color 200ms var(--curva); }
+  .destacado h3 { font-size: 1.5rem; }
+  .codigo { margin-top: var(--e-1); }
+  .desc { margin-block: var(--e-4) var(--e-5); font-size: 0.9875rem; }
+  .etiquetas { margin-top: auto; }
+
+  .visual {
+    display: none; flex: 2; min-height: 12rem; border-radius: var(--radio);
+    background-color: var(--elevada); border: 1px solid var(--borde); color: var(--borde);
+    background-image: radial-gradient(var(--borde) 1px, transparent 1px); background-size: 18px 18px;
+    align-items: center; justify-content: center;
+  }
+  .visual :global(svg) { color: var(--apagado); }
+  @media (min-width: 900px) { .visual { display: flex; } }
+</style>

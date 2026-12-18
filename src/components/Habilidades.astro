@@ -1,0 +1,36 @@
+---
+import { es } from '../contenido/es';
+import TituloSeccion from './TituloSeccion.astro';
+const h = es.habilidades;
+---
+
+<section id="habilidades" class="seccion contenedor" aria-labelledby="habilidades-titulo">
+  <TituloSeccion id="habilidades" />
+  <div class="tarjeta panel">
+    <ul class="areas">
+      {h.areas.map((a) => (
+        <li class="area">
+          <div class="fila">
+            <h3>{a.nombre}</h3>
+            <p class="valor codigo">{a.porcentaje}%</p>
+          </div>
+          <div class="barra" aria-hidden="true"><span style={`--lleno: ${a.porcentaje / 100}`}></span></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .panel { padding: var(--e-6); }
+  .areas { display: grid; gap: var(--e-5) var(--e-7); }
+  @media (min-width: 900px) { .areas { grid-template-columns: repeat(2, 1fr); } }
+  .fila { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-4); margin-bottom: var(--e-2); }
+  h3 { font: 600 1rem/1.3 var(--f-texto); }
+  .valor { font-size: var(--t-meta); color: var(--secundario); }
+  .barra { height: 6px; border-radius: 999px; background-color: var(--borde); overflow: hidden; }
+  .barra span {
+    display: block; height: 100%; width: calc(var(--lleno) * 100%);
+    border-radius: inherit; background-color: var(--acento);
+  }
+</style>

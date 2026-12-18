@@ -1,0 +1,72 @@
+---
+import { es } from '../contenido/es';
+import Icono from './Icono.astro';
+const p = es.portada;
+const r = es.recorrido;
+---
+
+<section id="inicio" class="inicio contenedor" aria-labelledby="inicio-titulo">
+  <div class="texto">
+    <h1 id="inicio-titulo">{p.nombre}</h1>
+    <p class="rol">{p.rol}</p>
+    <p class="entrada secundario">{p.entrada}</p>
+    <div class="acciones">
+      <a class="boton solido" href="#proyectos">{p.verProyectos}</a>
+      <a class="boton" href="https://github.com/JuanS-Urbano" target="_blank" rel="noopener"><Icono nombre="github" tam={18} /> {p.github}</a>
+    </div>
+    <ul class="redes">
+      <li><a href="https://www.linkedin.com/in/juanse-urbama/" aria-label={p.linkedin} target="_blank" rel="noopener"><Icono nombre="linkedin" tam={22} /></a></li>
+      <li><a href="#contacto" aria-label={p.correo}><Icono nombre="mail" tam={22} /></a></li>
+    </ul>
+  </div>
+
+  <aside class="recorrido tarjeta" aria-labelledby="recorrido-titulo">
+    <h2 id="recorrido-titulo"><Icono nombre="mapPin" tam={22} class="acento" /> {r.titulo}</h2>
+    <ol>
+      {r.pasos.map((paso) => (
+        <li>
+          <h3>{paso.titulo}</h3>
+          {paso.textos.map((t) => <p class="secundario">{t}</p>)}
+        </li>
+      ))}
+    </ol>
+    <p class="ahora"><Icono nombre="briefcase" tam={18} class="acento" /> <span>{r.ahora}</span></p>
+  </aside>
+</section>
+
+<style>
+  .inicio {
+    display: grid; gap: var(--e-7); align-items: center;
+    min-height: calc(100svh - var(--alto-barra)); padding-block: var(--e-8);
+  }
+  @media (min-width: 900px) { .inicio { grid-template-columns: 1.25fr 1fr; gap: var(--e-8); } }
+
+  h1 { font-size: var(--t-nombre); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; }
+  .rol { font: 700 var(--t-rol)/1.1 var(--f-display); color: var(--secundario); margin-top: var(--e-4); max-width: 18ch; }
+  .entrada { font-size: var(--t-entrada); margin-top: var(--e-5); }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--e-4); margin-top: var(--e-6); }
+  .redes { display: flex; gap: var(--e-2); margin-top: var(--e-5); }
+  .redes a {
+    display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center;
+    color: var(--secundario); border-radius: var(--radio-boton);
+  }
+  .redes a:hover { color: var(--acento); }
+
+  .recorrido { padding: var(--e-6); background-color: var(--elevada); }
+  .recorrido h2 { display: flex; align-items: center; gap: var(--e-3); font-size: 1.5rem; font-weight: 700; margin-bottom: var(--e-6); }
+  .recorrido ol { border-left: 2px solid var(--borde); margin-left: 6px; display: grid; gap: var(--e-6); }
+  .recorrido li { position: relative; padding-left: var(--e-5); }
+  .recorrido li::before {
+    content: ''; position: absolute; left: -8px; top: 0.35em; width: 12px; height: 12px;
+    border-radius: 50%; background-color: var(--elevada); border: 2px solid var(--acento);
+  }
+  .recorrido h3 { font-size: 1.0625rem; margin-bottom: var(--e-1); }
+  .recorrido li p { font-size: 0.9375rem; }
+  .recorrido li p + p { margin-top: var(--e-1); }
+  .ahora {
+    display: flex; align-items: flex-start; gap: var(--e-3);
+    margin-top: var(--e-6); padding-top: var(--e-5); border-top: 1px solid var(--borde);
+    font-size: 0.9375rem;
+  }
+  :global(.acento) { color: var(--acento); }
+</style>

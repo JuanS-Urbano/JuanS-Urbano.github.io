@@ -1,0 +1,37 @@
+---
+// Íconos de línea de Lucide (ISC) y marcas de GitHub (Simple Icons, CC0) y LinkedIn.
+// Siempre decorativos: el nombre accesible lo da el enlace o el texto vecino.
+import { siGithub } from 'simple-icons';
+import mail from 'lucide-static/icons/mail.svg?raw';
+import folder from 'lucide-static/icons/folder.svg?raw';
+import briefcase from 'lucide-static/icons/briefcase.svg?raw';
+import mapPin from 'lucide-static/icons/map-pin.svg?raw';
+import externo from 'lucide-static/icons/external-link.svg?raw';
+import copiar from 'lucide-static/icons/copy.svg?raw';
+import menu from 'lucide-static/icons/menu.svg?raw';
+import cerrar from 'lucide-static/icons/x.svg?raw';
+import codigo from 'lucide-static/icons/code-xml.svg?raw';
+import plantilla from 'lucide-static/icons/layout-template.svg?raw';
+import enviar from 'lucide-static/icons/send.svg?raw';
+import database from 'lucide-static/icons/database.svg?raw';
+
+interface Props { nombre: string; tam?: number; class?: string }
+const { nombre, tam = 20, class: clase = '' } = Astro.props;
+
+const LUCIDE: Record<string, string> = { mail, folder, briefcase, mapPin, externo, copiar, menu, cerrar, codigo, plantilla, enviar, database };
+
+function interior(svg: string): string {
+  return svg.replace(/<!--[\s\S]*?-->/, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+}
+---
+
+{nombre === 'github' ? (
+  <svg class={clase} width={tam} height={tam} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={siGithub.path} /></svg>
+) : nombre === 'linkedin' ? (
+  <svg class={clase} width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M7 10v7M7 7v.01M11 17v-7m0 3a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </svg>
+) : (
+  <svg class={clase} width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={interior(LUCIDE[nombre] ?? '')} />
+)}

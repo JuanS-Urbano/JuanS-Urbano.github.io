@@ -1,0 +1,101 @@
+---
+import { es } from '../contenido/es';
+import { codificar } from '../lib/correo';
+import { FORMULARIO_URL } from '../lib/formulario';
+import Icono from './Icono.astro';
+import TituloSeccion from './TituloSeccion.astro';
+
+const c = es.cierre;
+// Solo en la construcción: al navegador llega el código, no el correo.
+const codigo = codificar(['juanse.urbama', 'gmail.com'].join('@'));
+// Formspree: el mensaje llega al correo de Juan sin mostrarlo en la página.
+// Sin dirección configurada, el formulario abre el programa de correo del visitante.
+const servicio = FORMULARIO_URL;
+// Bogotá, a nivel de ciudad.
+const mapa = 'https://maps.google.com/maps?q=Bogot%C3%A1%2C%20Colombia&z=11&hl=es&output=embed';
+---
+
+<section id="contacto" class="seccion contenedor" aria-labelledby="contacto-titulo">
+  <TituloSeccion id="contacto" />
+  <div class="tarjeta caja">
+    <div class="mapa">
+      <iframe src={mapa} title={c.mapaTitulo} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="lugar">
+        <p><Icono nombre="mapPin" tam={18} class="acento" /> {c.ubicacion}</p>
+      </div>
+    </div>
+
+    <h3 class="titulo-form">{c.formularioTitulo}</h3>
+    <form method="post" action={servicio || '#contacto'} data-formulario data-servicio={servicio} data-correo={codigo}>
+      <div class="campos">
+        <label><span>{c.nombre}</span><input name="nombre" autocomplete="name" required maxlength="100" /></label>
+        <label><span>{c.correo}</span><input name="correo" type="email" autocomplete="email" required maxlength="150" /></label>
+      </div>
+      <label><span>{c.mensaje}</span><textarea name="mensaje" rows="5" required maxlength="3000"></textarea></label>
+      <div class="enviar">
+        <p class="aviso" data-aviso-form aria-live="polite"></p>
+        <button class="boton solido" type="submit" data-enviando={c.enviando} data-enviado={c.enviado} data-error={c.error} data-abriendo={c.abriendoCorreo}>
+          <Icono nombre="enviar" tam={18} /> {c.enviar}
+        </button>
+      </div>
+    </form>
+
+    <ul class="redes">
+      <li><a href="https://github.com/JuanS-Urbano" aria-label={c.github} target="_blank" rel="noopener"><Icono nombre="github" tam={22} /></a></li>
+      <li><a href="https://www.linkedin.com/in/juanse-urbama/" aria-label={c.linkedin} target="_blank" rel="noopener"><Icono nombre="linkedin" tam={22} /></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="pie contenedor">
+  <p class="codigo">{es.pie}</p>
+</footer>
+
+<script>
+  import { iniciarFormulario } from '../scripts/formulario';
+  iniciarFormulario();
+</script>
+
+<style>
+  .caja { padding: var(--e-6); display: grid; gap: var(--e-6); }
+  @media (min-width: 720px) { .caja { padding: var(--e-7); } }
+
+  .mapa { position: relative; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; background-color: var(--elevada); }
+  .mapa iframe {
+    display: block; width: 100%; height: clamp(220px, 32vw, 320px); border: 0;
+    filter: grayscale(1) invert(0.9) contrast(0.85) brightness(0.95);
+  }
+  .lugar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4);
+    padding: var(--e-3) var(--e-4); border-top: 1px solid var(--borde);
+  }
+  .lugar p { display: flex; align-items: center; gap: var(--e-2); font-weight: 600; }
+  .lugar a { display: inline-flex; align-items: center; gap: var(--e-1); font-size: var(--t-meta); padding-block: var(--e-1); }
+
+  .titulo-form { font-size: 1.375rem; font-weight: 700; }
+  form { display: grid; gap: var(--e-4); margin-top: calc(-1 * var(--e-3)); }
+  .campos { display: grid; gap: var(--e-4); }
+  @media (min-width: 720px) { .campos { grid-template-columns: 1fr 1fr; } }
+  label { display: grid; gap: var(--e-2); }
+  label span { font-size: var(--t-meta); color: var(--secundario); }
+  input, textarea {
+    font: inherit; color: var(--texto); background-color: var(--elevada);
+    border: 1px solid var(--borde); border-radius: var(--radio-boton);
+    padding: 0.8em 1em; width: 100%;
+    transition: border-color var(--rapido) var(--curva);
+  }
+  textarea { resize: vertical; min-height: 8rem; }
+  input:hover, textarea:hover { border-color: var(--apagado); }
+  input:focus-visible, textarea:focus-visible { border-color: var(--acento); }
+  .enviar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--e-4); }
+  .enviar .aviso { flex: 1 1 16rem; }
+  .aviso { min-height: 1.5em; color: var(--acento); font-size: 0.9375rem; }
+
+  .redes { display: flex; justify-content: center; gap: var(--e-1); padding-top: var(--e-5); border-top: 1px solid var(--borde); }
+  .redes a {
+    display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center;
+    color: var(--secundario); border-radius: var(--radio-boton);
+  }
+  .redes a:hover { color: var(--acento); }
+  .pie { padding-block: var(--e-8) var(--e-6); text-align: center; }
+</style>

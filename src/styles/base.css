@@ -1,0 +1,112 @@
+/* Base del rediseño oscuro cobre (prototipo Superdesign · dirección A). */
+:root {
+  --f-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --f-texto: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --f-codigo: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+
+  --t-nombre: clamp(2.75rem, 7vw, 5.25rem);
+  --t-rol: clamp(1.75rem, 3.6vw, 3rem);
+  --t-h2: clamp(1.5rem, 2.4vw, 2rem);
+  --t-h3: clamp(1.25rem, 1.6vw, 1.5rem);
+  --t-entrada: clamp(1.0625rem, 1.2vw, 1.25rem);
+  --t-cuerpo: 1.0625rem;
+  --t-meta: 0.875rem;
+
+  --e-1: 0.25rem; --e-2: 0.5rem; --e-3: 0.75rem; --e-4: 1rem; --e-5: 1.5rem; --e-6: 2rem;
+  --e-7: 3rem; --e-8: 4rem; --e-9: 6rem; --e-10: 8rem;
+
+  --radio: 10px;
+  --radio-boton: 8px;
+  --alto-barra: 4.5rem;
+  --ancho: 1200px;
+  --margen: clamp(1.25rem, 5vw, 3rem);
+
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --rapido: 160ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--pagina);
+  color: var(--texto);
+  scroll-padding-top: calc(var(--alto-barra) + var(--e-4));
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  font: 400 var(--t-cuerpo) / 1.65 var(--f-texto);
+  background-color: var(--pagina);
+  color: var(--texto);
+  font-kerning: normal;
+}
+
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.2; }
+p { margin: 0; max-width: 65ch; text-wrap: pretty; }
+p + p { margin-top: var(--e-4); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+svg { flex-shrink: 0; }
+
+.contenedor { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; }
+.seccion { padding-block: var(--e-9) 0; }
+
+.secundario { color: var(--secundario); }
+.codigo { font: 400 var(--t-meta) / 1.45 var(--f-codigo); color: var(--secundario); overflow-wrap: anywhere; }
+
+a {
+  color: var(--acento);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color var(--rapido) var(--curva), text-decoration-color var(--rapido) var(--curva),
+    border-color var(--rapido) var(--curva), background-color var(--rapido) var(--curva);
+}
+
+/* Botones (enlaces con forma de botón). */
+.boton {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 44px; padding: 0 var(--e-5);
+  border-radius: var(--radio-boton); border: 1px solid var(--borde);
+  font: 500 1rem/1 var(--f-texto); color: var(--texto); text-decoration: none;
+  background: none; cursor: pointer;
+}
+.boton:hover { border-color: var(--acento); color: var(--acento); }
+.boton.solido { background-color: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.boton.solido:hover { background-color: var(--etiqueta); border-color: var(--etiqueta); color: var(--sobre-acento); }
+.boton.contorno { border-color: var(--acento); color: var(--acento); font-family: var(--f-codigo); font-size: var(--t-meta); }
+.boton.contorno:hover { background-color: var(--tinte); }
+
+/* Etiquetas (chips) en tinte cobre. */
+.etiquetas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.etiquetas li {
+  font: 400 0.8125rem/1 var(--f-codigo); color: var(--etiqueta);
+  background-color: var(--tinte); border-radius: 999px; padding: 0.45em 0.9em;
+}
+
+.tarjeta { background-color: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); }
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+::selection { background-color: var(--acento); color: var(--sobre-acento); }
+
+.saltar {
+  position: absolute; left: var(--e-4); top: var(--e-4); z-index: 60;
+  padding: var(--e-3) var(--e-4); background-color: var(--pagina);
+  transform: translateY(-200%);
+}
+.saltar:focus { transform: none; }
+
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  html { scroll-behavior: auto !important; }
+}
+
+/* Los adornos (brillo del recorrido, marco de la foto) no deben crear scroll lateral. */
+main { overflow-x: clip; }

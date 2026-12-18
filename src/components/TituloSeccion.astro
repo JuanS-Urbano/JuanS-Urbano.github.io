@@ -1,0 +1,22 @@
+---
+// Encabezado numerado de sección: «01. Sobre mí» con una línea que sigue a la derecha.
+import { es } from '../contenido/es';
+interface Props { id: string }
+const i = es.secciones.findIndex((s) => s.id === Astro.props.id);
+const s = es.secciones[i];
+---
+
+<h2 class="titulo-seccion" id={`${s.id}-titulo`}><span class="num">0{i + 1}.</span> {s.titulo}</h2>
+
+<style>
+  .titulo-seccion {
+    display: flex; align-items: baseline; gap: var(--e-3);
+    font-size: var(--t-h2); font-weight: 700; line-height: 1.1;
+    margin-bottom: var(--e-7); white-space: nowrap;
+  }
+  .titulo-seccion::after {
+    content: ''; flex: 1; max-width: 18rem; height: 1px; align-self: center;
+    background-color: var(--borde); margin-left: var(--e-3);
+  }
+  .num { font: 400 0.7em/1 var(--f-codigo); color: var(--acento); }
+</style>

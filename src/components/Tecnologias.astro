@@ -1,0 +1,47 @@
+---
+import { es } from '../contenido/es';
+import { logoDe } from '../lib/logos';
+import Icono from './Icono.astro';
+import TituloSeccion from './TituloSeccion.astro';
+---
+
+<section id="tecnologias" class="seccion contenedor" aria-labelledby="tecnologias-titulo">
+  <TituloSeccion id="tecnologias" />
+  <div class="tarjeta panel">
+    {es.tecnologias.grupos.map((g) => (
+      <div class="grupo">
+        <h3>{g.nombre}</h3>
+        <ul class="etiquetas">
+          {g.items.map((h) => {
+            const l = logoDe(h);
+            return (
+              <li>
+                {l.tipo === 'svg' ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={l.path} /></svg>
+                ) : (
+                  <Icono nombre={l.icono} tam={18} class="generico" />
+                )}
+                {h}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .panel { padding: var(--e-6); display: grid; gap: var(--e-6); }
+  @media (min-width: 900px) { .panel { grid-template-columns: repeat(2, 1fr); gap: var(--e-6) var(--e-7); } }
+  h3 { font: 400 var(--t-meta)/1.3 var(--f-codigo); color: var(--acento); margin-bottom: var(--e-3); }
+
+  .etiquetas li {
+    display: inline-flex; align-items: center; gap: var(--e-2);
+    font: 400 0.9375rem/1 var(--f-texto); color: var(--texto);
+    background-color: var(--elevada); border: 1px solid var(--borde);
+    padding: 0.55em 0.95em 0.55em 0.7em;
+      }
+  .etiquetas svg { fill: var(--secundario); flex: none; }
+  .etiquetas :global(.generico) { color: var(--secundario); flex: none; }
+</style>

@@ -1,0 +1,32 @@
+---
+import { es } from '../contenido/es';
+import TituloSeccion from './TituloSeccion.astro';
+const e = es.experiencia;
+---
+
+<section id="experiencia" class="seccion contenedor" aria-labelledby="experiencia-titulo">
+  <TituloSeccion id="experiencia" />
+  <article class="tarjeta puesto">
+    <header>
+      <div>
+        <h3>{e.cargo}</h3>
+        <p class="empresa">{e.empresa}</p>
+      </div>
+      <p class="codigo cuando">{e.fechas} — {e.lugar}</p>
+    </header>
+    <ul>{e.vinetas.map((v) => <li>{v}</li>)}</ul>
+  </article>
+</section>
+
+<style>
+  .puesto { padding: var(--e-6); }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3) var(--e-6); margin-bottom: var(--e-5); }
+  .empresa { color: var(--acento); font-weight: 500; margin-top: var(--e-1); }
+  .cuando { align-self: flex-start; }
+  ul { display: grid; gap: var(--e-4); color: var(--secundario); }
+  li { position: relative; padding-left: var(--e-5); max-width: 75ch; }
+  li::before {
+    content: ''; position: absolute; left: 0; top: 0.55em;
+    border-left: 7px solid var(--acento); border-block: 4.5px solid transparent;
+  }
+</style>

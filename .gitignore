@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.superpowers/
+test-results/
+playwright-report/
+.env
+.superdesign/
+fotos-originales/
+
+# Documentos de trabajo: solo en el equipo de Juan
+docs/
+PRODUCT.md
+.claude/

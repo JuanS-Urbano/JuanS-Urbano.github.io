@@ -1,0 +1,75 @@
+---
+import { es } from '../contenido/es';
+import Icono from './Icono.astro';
+const n = es.nav;
+---
+
+<header class="barra">
+  <div class="contenedor fila">
+    <a class="monograma" href="#inicio" aria-label={n.inicioEtiqueta}>{n.inicio}</a>
+
+    <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu>
+      <Icono nombre="menu" tam={24} class="i-abrir" />
+      <Icono nombre="cerrar" tam={24} class="i-cerrar" />
+      <span class="solo-lectores">{n.menu}</span>
+    </button>
+
+    <nav id="menu-principal" aria-label={n.principal}>
+      <ol>
+        {es.secciones.map((s, i) => (
+          <li><a href={`#${s.id}`}><span class="num">0{i + 1}.</span> {'corto' in s ? s.corto : s.titulo}</a></li>
+        ))}
+      </ol>
+      <a class="boton contorno" href="#contacto"><Icono nombre="mail" tam={16} /> {n.escribeme}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { iniciarMenu } from '../scripts/menu';
+  iniciarMenu();
+</script>
+
+<style>
+  .barra {
+    position: sticky; top: 0; z-index: 50;
+    background-color: rgb(20 22 26 / 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borde);
+  }
+  .fila { display: flex; align-items: center; justify-content: space-between; min-height: var(--alto-barra); gap: var(--e-4); }
+
+  .monograma {
+    font: 800 1.5rem/1 var(--f-display); letter-spacing: -0.04em;
+    color: var(--acento); text-decoration: none;
+    padding-block: var(--e-2);
+  }
+  .monograma:hover { color: var(--etiqueta); }
+
+  nav { display: flex; align-items: center; gap: var(--e-6); }
+  nav ol { display: flex; gap: var(--e-5); }
+  nav ol a {
+    font: 400 var(--t-meta)/1 var(--f-codigo); color: var(--secundario); text-decoration: none;
+    display: inline-block; padding-block: var(--e-3);
+  }
+  nav ol a:hover { color: var(--acento); }
+  .num { color: var(--acento); }
+
+  .abrir {
+    display: none; background: none; border: 0; color: var(--acento);
+    width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .abrir :global(.i-cerrar) { display: none; }
+  .abrir[aria-expanded='true'] :global(.i-cerrar) { display: block; }
+  .abrir[aria-expanded='true'] :global(.i-abrir) { display: none; }
+
+  @media (max-width: 1099px) { /* seis secciones: la barra completa necesita ~1100 px */
+    .fila { flex-wrap: wrap; }
+    :global(html:not(.sin-js)) .abrir { display: inline-flex; }
+    nav { width: 100%; flex-direction: column; align-items: flex-start; gap: var(--e-4); padding-bottom: var(--e-5); }
+    nav ol { flex-direction: column; gap: 0; width: 100%; }
+    nav ol a { font-size: 1rem; padding-block: var(--e-3); }
+    :global(html:not(.sin-js)) nav:not(.abierto) { display: none; }
+    :global(.sin-js) nav ol { flex-direction: row; flex-wrap: wrap; gap: 0 var(--e-5); }
+  }
+</style>
