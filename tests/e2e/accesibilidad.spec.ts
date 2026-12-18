@@ -30,17 +30,26 @@ for (const vista of [
 }
 
 test('con Tab, el foco siempre se ve y sigue el orden de lectura', async ({ page }) => {
+  // Sin red hacia Google (como en CI): el mapa no debe romper el orden del foco.
+  await page.route(/google\.com/, (ruta) => ruta.abort());
   await page.goto('/');
   const total = await page.locator('a[href]:visible, button:visible, input:visible, textarea:visible').count(); // solo lo que se puede enfocar en esta vista
   let anterior = -Infinity;
   for (let i = 0; i < total; i++) {
     await page.keyboard.press('Tab');
+    // El desplazamiento al foco es suave: se espera a que termine antes de medir.
+    await page
+      .waitForFunction(() => {
+        const r = document.activeElement!.getBoundingClientRect();
+        return document.activeElement!.tagName === 'IFRAME' || (r.bottom > 0 && r.top < innerHeight);
+      }, null, { timeout: 2000 })
+      .catch(() => {});
     const info = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
       return {
-        texto: el.textContent?.trim().slice(0, 30),
+        texto: `${el.tagName} ${el.getAttribute('aria-label') ?? ''} ${el.textContent?.trim().slice(0, 30)}`,
         arriba: r.top + scrollY,
         visible: r.bottom > 0 && r.top < innerHeight && r.width > 0,
         contorno: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2,
