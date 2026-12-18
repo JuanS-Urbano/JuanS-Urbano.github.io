@@ -13,7 +13,7 @@ test('axe: sin violaciones WCAG A/AA con el scroll en el cierre', async ({ page 
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForFunction(() => scrollY > 0);
-  const r = await new AxeBuilder({ page }).withTags(ETIQUETAS).include('#contacto').analyze();
+  const r = await new AxeBuilder({ page }).withTags(ETIQUETAS).include('#contacto').exclude('#contacto iframe').analyze(); // el interior del mapa es de Google
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 });
 
